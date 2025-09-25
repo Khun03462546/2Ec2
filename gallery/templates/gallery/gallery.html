@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แกลเลอรี่รูปภาพ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 40px 0;
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* Grid Layout */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* ขยายขนาดภาพ */
+            gap: 30px;
+            padding: 20px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .item img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 4/3; /* ให้ทุกภาพเท่ากัน */
+            object-fit: cover;
+        }
+
+        /* Caption overlay ปรับ gradient ให้เข้มขึ้น */
+        .caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 15px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem; /* เพิ่มขนาดตัวอักษร */
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2)); /* gradient เข้มขึ้น */
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7); /* เพิ่ม shadow ตัวหนังสือ */
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                padding: 10px 20px;
+                grid-template-columns: 1fr;
+            }
+            .item img {
+                aspect-ratio: 4/3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>แกลเลอรี่รูปภาพ</h1>
+
+    <div class="gallery">
+        {% for photo in photos %}
+        <div class="item">
+            <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
+            <div class="caption">{{ photo.caption }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
